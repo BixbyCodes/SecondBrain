@@ -3,6 +3,8 @@
 
 > **What this covers:** how I made my app *talk to an AI about my own notes* — the single most impressive feature in the project. This note goes from "what even is an LLM" to "how RAG works" to "how it scales with embeddings + vector search." Built to *understand* and to *explain in an interview*.
 
+> 🆕 **Updated:** the model names, the test route `/ai/ask` and the error handling shown below are from the first version. See [Module 9](module-09-ai-reliability.md) for what the code does now.
+
 ---
 
 ## 🧩 The AI toolkit at a glance

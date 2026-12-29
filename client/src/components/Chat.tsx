@@ -6,21 +6,33 @@ function Chat({ token }: { token: string }) {
   const [answer, setAnswer] = useState("")
   const [loading, setLoading] = useState(false)
 
+  const [error, setError] = useState("")
+
   async function handleAsk(e: React.FormEvent) {
     e.preventDefault()
     setLoading(true)
     setAnswer("")
-    const res = await fetch(`${API}/ai/chat`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${token}`,
-      },
-      body: JSON.stringify({ question }),
-    })
-    const data = await res.json()
-    setAnswer(data.answer)
-    setLoading(false)
+    setError("")
+    try {
+      const res = await fetch(`${API}/ai/chat`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ question }),
+      })
+      const data = await res.json()
+      if (!res.ok) {
+        setError(data.message || "Something went wrong")
+        return
+      }
+      setAnswer(data.answer)
+    } catch {
+      setError("Could not reach the server")
+    } finally {
+      setLoading(false)
+    }
   }
 
   return (
@@ -37,6 +49,7 @@ function Chat({ token }: { token: string }) {
       </form>
       {loading && <p className="chat-thinking">Thinking…</p>}
       {answer && <div className="chat-answer">{answer}</div>}
+      {error && <p className="auth-error">{error}</p>}
     </div>
   )
 }

@@ -84,11 +84,17 @@ function Notes({ token, onLogout }: NotesProps) {
 
   async function handleUpdate(e: FormEvent, id: string) {
     e.preventDefault()
-    await fetch(`${API}/notes/${id}`, {
+    const res = await fetch(`${API}/notes/${id}`, {
       method: 'PATCH',
       headers: authHeaders,
       body: JSON.stringify({ title: editTitle, content: editContent }),
     })
+    if (!res.ok) {
+      // stay in edit mode so the typed changes aren't lost
+      const data = await res.json()
+      alert(data.message || 'Failed to save')
+      return
+    }
     setEditingId(null)
     // the socket 'noteUpdated' event refreshes the note in the list
   }

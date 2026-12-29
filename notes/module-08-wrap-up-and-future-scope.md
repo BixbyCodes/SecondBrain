@@ -10,7 +10,7 @@
 **Second Brain** — a full-stack, AI-powered notes app where you can **chat with your own notes**. Built to relearn the MERN stack *deeply*, one layer at a time, and shipped **live**.
 
 - 🌐 **Live:** https://second-brain-silk-mu.vercel.app
-- 💻 **Code:** https://github.com/BixbyCodes/SecondBrain (private)
+- 💻 **Code:** https://github.com/BixbyCodes/SecondBrain
 
 **The stack that shipped:**
 - **Backend** — Node + Express + TypeScript REST API, MongoDB (Mongoose)
@@ -56,7 +56,7 @@ I wrote every line, hit real bugs, and can **explain the whole thing** — which
 
 **External setup needed:**
 - **MongoDB Atlas** cluster + a **Vector Search index** named `note_vector_index` on the `notes` collection (field `embedding`, **3072** dimensions, `cosine`, with an `owner` filter).
-- **Gemini API key** (free tier) — used for chat (`gemini-3.5-flash`) and embeddings (`gemini-embedding-001`, 3072-dim).
+- **Gemini API key** (free tier) — used for chat (`gemini-3.6-flash`, falling back to `gemini-3.5-flash-lite`) and embeddings (`gemini-embedding-001`, 3072-dim).
 
 ---
 

@@ -99,7 +99,7 @@ Render's free instance **sleeps after ~15 minutes idle.** The next request has t
 
 **"Build-time vs runtime env vars?"** — Vite bakes `VITE_` vars into the bundle at build; the Node backend reads `process.env` at runtime. So frontend vars need a rebuild to change; backend ones don't.
 
-**"How do you handle CORS in production?"** — The backend's allowed origin (for Express and Socket.IO) is set to the real frontend URL via an env var, instead of localhost.
+**"How do you handle CORS in production?"** — Socket.IO only allows the frontend URL from `CLIENT_URL`. The Express API still uses `cors()` with no options, which allows every origin; restricting it to `CLIENT_URL` is a next step.
 
 **"What's a cold start?"** — On a free/serverless tier the server sleeps when idle; the first request after that has to boot it, adding latency.
 

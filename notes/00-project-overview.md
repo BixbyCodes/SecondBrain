@@ -2,6 +2,8 @@
 ### An AI-powered notes app · MERN + TypeScript + RAG
 
 > **Read this first.** It's the whole project on one page: what it is, why it exists, the tech and *why* each piece is there, and how data flows through it (with diagrams). Everything else in this folder is a deep-dive on one module.
+>
+> Newer notes: [Module 9 — Making the AI reliable](module-09-ai-reliability.md) · [Module 10 — MERN explained](module-10-mern.md)
 
 ---
 

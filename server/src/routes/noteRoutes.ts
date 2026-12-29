@@ -44,9 +44,22 @@ router.get("/:id",async (req,res)=>{
 
 router.patch("/:id",async(req,res)=>{
     try{
+    const updates = { ...req.body };
+
+    // the text changed, so the old embedding no longer describes this note
+    if (updates.title !== undefined || updates.content !== undefined) {
+      const current = await Note.findOne({ _id: req.params.id, owner: req.userId });
+      if (!current) {
+        return res.status(404).json({ message: "Note not found" });
+      }
+      updates.embedding = await getEmbedding(
+        `${updates.title ?? current.title}\n${updates.content ?? current.content}`
+      );
+    }
+
   const notesId = await Note.findOneAndUpdate(
   { _id: req.params.id, owner: req.userId },  // only find it if it's THIS user's note
-  req.body,                                   // the fields to change
+  updates,                                    // the fields to change
   { new: true, runValidators: true }          // the options
 );
 
